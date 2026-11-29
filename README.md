@@ -18,6 +18,16 @@ The host shuffles a single 52-card deck. Everyone gets three face-down cards and
 
 Players can put down matching ranks together and draw back to three while the deck lasts. Four cards of one rank on top of the pile clear it, as does a ten. A player who takes the pile keeps those cards in hand. Once the deck has gone and a hand is empty, the exposed cards come into play. The bottom cards then have to be played blind. An unsuccessful blind play can leave the player holding the pile just as they seemed close to winning.
 
+## Joining a third seat
+
+![V4 guest form filled with a loopback address and sample nickname before joining](docs/screenshots/joining-as-fern.png)
+
+*A guest preparing to join in a same-computer session. On separate computers the address field takes the host's LAN address.*
+
+For a three-person hand, one player selects **Host Game**, then waits while the other two use **Join Game**. A guest supplies a nickname and address. The host sees the incoming seats and can start as soon as one guest is present. Waiting for the third before pressing **Start Game** makes a three-player deal: nine cards per player leave 25 cards in the stock. Each guest keeps the same seat index during the deal, even though opponents appear at different positions relative to each guest's own hand.
+
+At the table, compare the host's view with a guest's after all three players confirm their face-up choices. The same cards are exposed to everyone. A player who drew replacements can inspect the new ranks locally, while the others can follow the size of that hand and the falling stock count. If a guest chooses to leave a three-player game, the remaining two switch to the two-seat layout. A guest leaving the last pair ends the game. That distinction matters when deciding between leaving and requesting another deal at the end of a hand. [Lobby, seating and departure handling](main.py)
+
 ## How a move reaches the other seats
 
 The Python host accepts sockets on TCP port `12345`. It sends JSON messages for changes to the shared table, while background threads listen for guest actions. PySide6 renders the Qt lobby, clickable cards, and player-specific table layout. Every copy uses the same local card artwork. In this edition the working menu entry is **Play Online**. **Play** has no handler and **Rules** prints a terminal message. [Application entry point](main.py) · [Card artwork](palaceData/cards) · [Offline game in V2](https://github.com/mikelit15/PalaceAppV2)
